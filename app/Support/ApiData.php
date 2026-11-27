@@ -220,6 +220,27 @@ class ApiData
         ];
     }
 
+    /** Admin ke Notification Master wala announcement (sab members ke liye same) */
+    public static function announcement($a): ?array
+    {
+        if (! $a) {
+            return null;
+        }
+
+        $text = self::plainText($a->description);
+
+        return [
+            'id'               => $a->id,
+            'title'            => $a->title,
+            'excerpt'          => \Illuminate\Support\Str::limit(preg_replace('/\s+/u', ' ', $text), 160),
+            'description_text' => $text,
+            'description_html' => (string) $a->description,
+            'is_pinned'        => (bool) $a->is_default,
+            'created_at'       => self::date($a->created_at),
+            'updated_at'       => self::date($a->updated_at),
+        ];
+    }
+
     public static function inquiry($inquiry): array
     {
         $status = (int) $inquiry->status;

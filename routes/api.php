@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\EnquiryController;
 use App\Http\Controllers\Api\V1\HomeController;
 use App\Http\Controllers\Api\V1\Member\AccountController;
+use App\Http\Controllers\Api\V1\Member\AnnouncementController;
 use App\Http\Controllers\Api\V1\Member\DeviceTokenController;
 use App\Http\Controllers\Api\V1\Member\InquiryController;
 use App\Http\Controllers\Api\V1\Member\KycController;
@@ -108,6 +109,11 @@ Route::prefix('v1')->name('api.v1.')->middleware([ApiForceJson::class])->group(f
             Route::delete('notifications/read', [NotificationController::class, 'clearRead'])->name('notifications.clearRead');
             Route::post('notifications/{id}/read', [NotificationController::class, 'read'])->name('notifications.read');
             Route::delete('notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
+
+            // Announcements (admin ka Notification Master, sab members ke liye)
+            Route::get('announcements', [AnnouncementController::class, 'index'])->name('announcements');
+            Route::get('announcements/pinned', [AnnouncementController::class, 'pinned'])->name('announcements.pinned');
+            Route::get('announcements/{id}', [AnnouncementController::class, 'show'])->whereNumber('id')->name('announcements.show');
 
             // Business profile
             Route::get('profile', [MemberProfileController::class, 'show'])->name('profile');

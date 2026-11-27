@@ -153,8 +153,8 @@
                                 <i class="icon-users"></i>
                             </div>
                             <div>
-                                <h2 class="fw-700 mb-0 h6">Refer &amp; Earn</h2>
-                                <p class="text-muted text-xs mb-0">Invite businesses and earn rewards</p>
+                                <h2 class="fw-700 mb-0 h6">Develop Your Business Network</h2>
+                                <p class="text-muted text-xs mb-0">Share your referral link and invite your friends to become part of RGM Mart!</p>
                             </div>
                         </div>
                         <label class="form-label">Your Referral Link</label>

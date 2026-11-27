@@ -34,6 +34,8 @@ class AccountController extends ApiController
             'team'           => MemberStats::team($user->unique_id)['stats'],
             'referral_link'  => ApiData::referralLink($user),
             'public_profile_url' => ($profile->status ?? null) === 'Approved' ? ApiData::webUrl('profile/' . $user->unique_id) : null,
+            // Admin ka default notification (dashboard ke top par), nahi hai to null
+            'pinned_announcement' => ApiData::announcement(\App\Models\NotificationMaster::pinned()),
         ]);
     }
 

@@ -99,7 +99,7 @@
                                         <span class="lt-icon"><i class="icon-package"></i></span>
                                         <span>
                                             <strong>I Have</strong>
-                                            <small>I have this product available to sell</small>
+                                            <small>Available Products, Services</small>
                                         </span>
                                     </span>
                                 </label>
@@ -110,7 +110,7 @@
                                         <span class="lt-icon"><i class="icon-search"></i></span>
                                         <span>
                                             <strong>I Want</strong>
-                                            <small>I am looking to buy this product</small>
+                                            <small>My Requirement</small>
                                         </span>
                                     </span>
                                 </label>
