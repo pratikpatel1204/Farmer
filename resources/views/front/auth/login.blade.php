@@ -9,8 +9,8 @@
                 <div class="col-12 col-xl-10">
                     <div class="auth-card">
                         @include('front.auth._side', [
-                            'heading' => 'Welcome back!',
-                            'text' => 'Log in to manage your listings, see new requirements and talk to buyers.',
+                            'heading' => 'Welcome back!', 
+                            'text' => 'Connect with farmers, businesses and consumers across India.',
                         ])
                         <div class="auth-form-wrap">
                             <h2 class="auth-title">Login</h2>

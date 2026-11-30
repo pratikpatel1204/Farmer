@@ -79,7 +79,7 @@ class AuthController extends ApiController
             'pincode'        => ['required', 'regex:/^[1-9]\d{5}$/'],
             'address'        => 'required|string|max:1000',
             'address_source' => 'nullable|in:google,manual',
-            'sponsor_id'     => 'required|string|max:50',
+            'sponsor_id'     => 'nullable|string|max:50',
             'password'       => 'required|string|min:6|confirmed',
             'terms'          => 'accepted',
             'device_name'    => 'nullable|string|max:100',
@@ -89,7 +89,6 @@ class AuthController extends ApiController
             'email.unique'        => 'This email is already registered.',
             'pincode.regex'       => 'Please enter a valid 6-digit pincode.',
             'terms.accepted'      => 'You must accept the Terms and Conditions.',
-            'sponsor_id.required' => 'Sponsor ID is required.',
         ]);
 
         $sponsorName = $this->findSponsor($request->sponsor_id);

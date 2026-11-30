@@ -194,8 +194,7 @@
                 <div class="section-head">
                     <div>
                         <span class="section-eyebrow"><i class="fa-solid fa-newspaper"></i>Blog</span>
-                        <h2 class="section-title">Useful farming tips</h2>
-                        <p class="section-subtitle">Simple articles on weather, mandi prices and new techniques.</p>
+                        <h2 class="section-title">Sharing Knowledge & Information</h2>
                     </div>
                     <div class="section-actions">
                         <a href="{{ url('blog') }}" class="btn btn-view-all">All posts</a>

@@ -148,8 +148,8 @@ class AuthMemberController extends Controller
         if ($sponsorId !== null && !$sponsorName) {
             return response()->json([
                 'success' => false,
-                'errors'  => ['sponsor_id' => ['Invalid Sponsor ID.']],
-                'message' => 'Invalid Sponsor ID.',
+                'errors'  => ['sponsor_id' => ['Invalid Reference ID.']],
+                'message' => 'Invalid Reference ID.',
             ], 422);
         }
 
@@ -225,13 +225,13 @@ class AuthMemberController extends Controller
                 return response()->json(['success' => true, 'name' => $name]);
             }
 
-            return response()->json(['success' => false, 'message' => 'Invalid Sponsor ID']);
+            return response()->json(['success' => false, 'message' => 'Invalid Reference ID']);
         } catch (\Throwable $e) {
-            Log::error('Sponsor ID check failed: ' . $e->getMessage());
+            Log::error('Reference ID check failed: ' . $e->getMessage());
 
             return response()->json([
                 'success' => false,
-                'message' => 'Unable to verify Sponsor ID right now.',
+                'message' => 'Unable to verify Reference ID right now.',
             ], 500);
         }
     }

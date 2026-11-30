@@ -63,26 +63,9 @@
                     </div>
 
                     {{-- Farmer / Business / Consumer: teen taraf connection --}}
-                    <div class="col-12 col-lg-6">
+                     <div class="col-12 col-lg-6">
                         <div class="connect-map" aria-hidden="true">
-                            <svg class="connect-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
-                                <line x1="50" y1="18" x2="18" y2="80" />
-                                <line x1="50" y1="18" x2="82" y2="80" />
-                                <line x1="18" y1="80" x2="82" y2="80" />
-                            </svg>
-                            <div class="connect-node node-farmer">
-                                <span><i class="fa-solid fa-wheat-awn"></i></span>Farmers
-                            </div>
-                            <div class="connect-node node-business">
-                                <span><i class="fa-solid fa-industry"></i></span>Businesses
-                            </div>
-                            <div class="connect-node node-consumer">
-                                <span><i class="fa-solid fa-users"></i></span>Consumers
-                            </div>
-                            <div class="connect-center">
-                                <strong>{{ $brand }}</strong>
-                                <small>Mutual Growth</small>
-                            </div>
+                            <img src="{{ asset('front/image/connect-map.jpeg') }}" alt="Connecting Farmers, Businesses & Consumers">
                         </div>
                     </div>
                 </div>

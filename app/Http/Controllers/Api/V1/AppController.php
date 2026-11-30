@@ -40,11 +40,11 @@ class AppController extends ApiController
     public function about()
     {
         $members = fn (string $role) => DB::table('users')->where('role', $role)->where('status', 1)->whereNull('deleted_at')->count();
-
+    
         // Content config/about_page.php se, ":brand" ki jagah app ka naam (RGM Mart)
         $brand = (string) config('app.name');
         $content = $this->replaceBrand(config('about_page', []), $brand);
-
+    
         return $this->ok([
             // stats purane app version ke liye waise hi
             'stats' => [
@@ -53,10 +53,11 @@ class AppController extends ApiController
                 'products'   => Market::productQuery()->count(),
                 'categories' => Market::tableCategories()->count(),
             ],
-            'brand' => $brand,
+            'brand'       => $brand,
+            'connect_map' => asset('front/image/connect-map.jpeg'),
         ] + $content);
     }
-
+    
     /** Array ke har string me ":brand" → app ka naam */
     private function replaceBrand(array $data, string $brand): array
     {

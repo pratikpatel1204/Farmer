@@ -77,7 +77,7 @@ class ProductMemberController extends Controller
 
     public function product_create()
     {
-        $categories = Category::all();
+        $categories = Category::orderBy('name')->get();
         $subCategories = $this->subCategoriesByCategory();
         return view('member.products.create', compact('categories', 'subCategories'));
     }
@@ -172,7 +172,7 @@ class ProductMemberController extends Controller
         $user = auth()->user();
         $product = Product::where('member_id', $user->id)->findOrFail($id);
         $existingSpecs = ProductAttribute::where('product_id', $product->id)->get();
-        $categories = Category::all();
+        $categories = Category::orderBy('name')->get();
         $subCategories = $this->subCategoriesByCategory();
 
         return view('member.products.edit', compact('product', 'existingSpecs', 'categories', 'subCategories'));

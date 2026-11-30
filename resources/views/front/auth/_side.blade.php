@@ -1,7 +1,7 @@
 {{-- resources/views/front/auth/_side.blade.php : Login/Register card ka hara left panel --}}
 <div class="auth-side">
     <i class="fa-solid fa-wheat-awn auth-side-art" aria-hidden="true"></i>
-    <span class="brand-name"><span class="brand-name-first">Kisan</span><span class="brand-name-second">Mandi</span></span>
+    <span class="brand-name"><span class="brand-name-first">RGM </span><span class="brand-name-second">Mart</span></span>
     <h1>{{ $heading }}</h1>
     <p>{{ $text }}</p>
     <ul class="auth-benefits">

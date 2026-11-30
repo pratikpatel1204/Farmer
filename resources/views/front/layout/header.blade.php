@@ -1,5 +1,5 @@
 @php
-    $headerCategories = \App\Models\Category::orderBy('id')->get(['id', 'name', 'image']);
+    $headerCategories = \App\Models\Category::orderBy('name')->get(['id', 'name', 'image']);
     $headerDotColors = ['green', 'red', 'yellow', 'lime', 'brown', 'dark-green'];
     $headerLanguages = [
         'en' => ['English', 'English', 'EN'],

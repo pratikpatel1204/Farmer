@@ -36180,5 +36180,7 @@ div:where(.swal2-container) h2:where(.swal2-title) {
 .job-opening-table .card-body {
   padding-bottom: 0px;
 }
-
+#notidescri{
+    max-height:300px;
+}
 /*# sourceMappingURL=style.css.map */

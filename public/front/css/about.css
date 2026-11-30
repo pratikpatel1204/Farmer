@@ -54,7 +54,9 @@
         radial-gradient(circle at 50% 58%, rgba(140, 198, 63, .22), transparent 60%),
         var(--farm-mist);
 }
-
+.connect-map img{
+    width:100%;
+}
 .connect-lines {
     position: absolute;
     inset: 0;

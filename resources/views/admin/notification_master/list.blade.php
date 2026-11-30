@@ -90,7 +90,7 @@
                                     <option value="Inactive">Inactive</option>
                                 </select>
                             </div>
-                            <div class="col-12 mb-1">
+                            <div class="col-12 mb-1" id="notidescri">
                                 <label class="form-label">Description <span class="text-danger">*</span></label>
                                 <textarea name="description" id="notification_description"></textarea>
                                 <div class="text-danger small mt-1 d-none" id="descriptionError">

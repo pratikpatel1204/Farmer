@@ -9,8 +9,8 @@
                 <div class="col-12 col-xl-11">
                     <div class="auth-card">
                         @include('front.auth._side', [
-                            'heading' => 'Join KisanMandi for free',
-                            'text' => 'Sell your harvest or find the produce you need. One profile, buyers and farmers across India.',
+                            'heading' => 'Join RGM Mart – More Than an E-commerce Portal !',
+                            'text' => 'Connect with farmers, businesses and consumers across India.',
                         ])
 
                         <div class="auth-form-wrap">
@@ -72,7 +72,7 @@
                                         </div>
 
                                         <div class="col-md-6">
-                                            <label for="email" class="form-label">Email <small>(optional)</small></label>
+                                            <label for="email" class="form-label">Email </label>
                                             <div class="input-icon">
                                                 <i class="fa-solid fa-envelope"></i>
                                                 <input type="email" class="form-control" id="email" name="email"
@@ -83,11 +83,11 @@
                                         </div>
 
                                         <div class="col-md-6">
-                                            <label for="sponsor_id" class="form-label">Sponsor ID <small class="text-muted">(optional)</small></label>
+                                            <label for="sponsor_id" class="form-label">Reference ID </label>
                                             <div class="input-icon">
                                                 <i class="fa-solid fa-users"></i>
                                                 <input type="text" class="form-control" id="sponsor_id" name="sponsor_id"
-                                                    placeholder="Who referred you? (optional)" autocomplete="off" value="{{ $prefillSponsor ?? '' }}">
+                                                    placeholder="Who referred you?" autocomplete="off" value="{{ $prefillSponsor ?? '' }}">
                                             </div>
                                             <div class="field-error" id="sponsor_idError"></div>
                                             <div class="field-status" id="sponsorStatus"></div>
@@ -602,7 +602,7 @@
                     clearStatus($('#sponsorStatus'));
                     return;
                 }
-                setStatus($('#sponsorStatus'), 'checking', 'Checking Sponsor ID...');
+                setStatus($('#sponsorStatus'), 'checking', 'Checking Reference ID...');
                 $.ajax({
                     url: "{{ url('/check-sponsor-id') }}/" + encodeURIComponent(sponsorId),
                     method: "GET",
@@ -611,12 +611,12 @@
                             sponsorValid = true;
                             clearFieldError($('#sponsor_id'), $('#sponsor_idError'));
                             $('#sponsor_id').addClass('is-valid');
-                            setStatus($('#sponsorStatus'), 'available', '✔ Sponsor: ' + r.name);
+                            setStatus($('#sponsorStatus'), 'available', '✔ Reference : ' + r.name);
                         } else {
                             sponsorValid = false;
                             $('#sponsor_id').removeClass('is-valid');
                             setStatus($('#sponsorStatus'), 'taken', '✘ ' + (r.message ||
-                                'Invalid Sponsor ID'));
+                                'Invalid Reference ID'));
                         }
                     },
                     error: function() {
