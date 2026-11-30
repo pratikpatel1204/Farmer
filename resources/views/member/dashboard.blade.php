@@ -488,7 +488,12 @@
                         alert('Unable to share referral: Invalid or missing Refer URL.');
                         return;
                     }
-                    const message = encodeURIComponent(`Join my team: ${referUrl}`);
+                    const message = encodeURIComponent(`🌱 Join RGM Mart – More Than an E-commerce Portal!
+Connect with farmers, businesses and consumers across India.
+Buy, sell, rent, lease, exchange or offer services. Post unlimited I HAVE and I WANT listings – absolutely FREE!
+Register using my referral link:
+${referUrl}
+Join RGM Mart. Connect, collaborate and grow together!`);
                     window.open(`https://api.whatsapp.com/send?text=${message}`, '_blank');
                 });
             });

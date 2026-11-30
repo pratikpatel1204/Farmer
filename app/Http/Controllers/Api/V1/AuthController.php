@@ -91,8 +91,13 @@ class AuthController extends ApiController
             'terms.accepted'      => 'You must accept the Terms and Conditions.',
         ]);
 
-        $sponsorName = $this->findSponsor($request->sponsor_id);
-        if (! $sponsorName) {
+        $sponsorId   = $request->filled('sponsor_id') ? trim($request->sponsor_id) : null;
+        $sponsorName = null;
+        if ($sponsorId !== null) {
+            $sponsorName = $this->findSponsor($sponsorId);
+        }
+
+        if ($sponsorId !== null && ! $sponsorName) {
             return $this->fail('Invalid Sponsor ID.', 422, ['sponsor_id' => ['Invalid Sponsor ID.']]);
         }
 
@@ -111,7 +116,7 @@ class AuthController extends ApiController
             $user                 = new User();
             $user->role           = $role;
             $user->unique_id      = $uniqueId;
-            $user->sponsor_id     = $request->sponsor_id;
+            $user->sponsor_id     = $sponsorId;
             $user->sponsor_name   = $sponsorName;
             $user->full_name      = trim($request->full_name);
             $user->mobile         = $request->mobile;
